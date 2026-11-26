@@ -1,0 +1,7 @@
+# Proyecto final Robótica Avanzada - Inspector de pavimentos
+# Probado con Webots R2025a y Python 3.12 (Windows 10/11)
+numpy>=1.26
+opencv-python>=4.9
+matplotlib>=3.8
+pandas>=2.1
+onnxruntime>=1.18

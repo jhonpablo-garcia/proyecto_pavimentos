@@ -1,0 +1,281 @@
+{
+  "descripcion": "Verdad de terreno de los daños (coordenadas del mundo, m)",
+  "danos": [
+    {
+      "id": 1,
+      "clase": "fisura_longitudinal",
+      "x": -45.68,
+      "y": -2.09,
+      "tam_placa_m": 2.0,
+      "yaw": 0.074,
+      "longitud_m": 1.62
+    },
+    {
+      "id": 2,
+      "clase": "fisura_transversal",
+      "x": -42.7,
+      "y": 1.41,
+      "tam_placa_m": 1.6,
+      "yaw": 0.099,
+      "longitud_m": 1.38
+    },
+    {
+      "id": 3,
+      "clase": "piel_cocodrilo",
+      "x": -38.78,
+      "y": -1.92,
+      "tam_placa_m": 1.4,
+      "yaw": -0.117,
+      "area_m2": 0.63
+    },
+    {
+      "id": 4,
+      "clase": "bache",
+      "x": -35.13,
+      "y": 2.0,
+      "tam_placa_m": 1.0,
+      "yaw": 0.051,
+      "area_m2": 0.39,
+      "diametro_m": 0.77
+    },
+    {
+      "id": 5,
+      "clase": "fisura_longitudinal",
+      "x": -31.94,
+      "y": -1.3,
+      "tam_placa_m": 2.0,
+      "yaw": -0.027,
+      "longitud_m": 1.78
+    },
+    {
+      "id": 6,
+      "clase": "fisura_transversal",
+      "x": -29.82,
+      "y": 1.43,
+      "tam_placa_m": 1.6,
+      "yaw": 0.065,
+      "longitud_m": 1.26
+    },
+    {
+      "id": 7,
+      "clase": "piel_cocodrilo",
+      "x": -26.86,
+      "y": -1.85,
+      "tam_placa_m": 1.4,
+      "yaw": -0.122,
+      "area_m2": 0.63
+    },
+    {
+      "id": 8,
+      "clase": "bache",
+      "x": -22.65,
+      "y": 1.0,
+      "tam_placa_m": 1.0,
+      "yaw": 0.01,
+      "area_m2": 0.39,
+      "diametro_m": 0.77
+    },
+    {
+      "id": 9,
+      "clase": "fisura_longitudinal",
+      "x": -19.64,
+      "y": -1.39,
+      "tam_placa_m": 2.0,
+      "yaw": -0.078,
+      "longitud_m": 1.54
+    },
+    {
+      "id": 10,
+      "clase": "fisura_transversal",
+      "x": -16.56,
+      "y": 2.25,
+      "tam_placa_m": 1.6,
+      "yaw": 0.134,
+      "longitud_m": 1.22
+    },
+    {
+      "id": 11,
+      "clase": "piel_cocodrilo",
+      "x": -14.38,
+      "y": -1.31,
+      "tam_placa_m": 1.4,
+      "yaw": 0.027,
+      "area_m2": 0.63
+    },
+    {
+      "id": 12,
+      "clase": "bache",
+      "x": -10.97,
+      "y": 1.21,
+      "tam_placa_m": 1.0,
+      "yaw": 0.116,
+      "area_m2": 0.38,
+      "diametro_m": 0.76
+    },
+    {
+      "id": 13,
+      "clase": "fisura_longitudinal",
+      "x": -7.07,
+      "y": -1.0,
+      "tam_placa_m": 2.0,
+      "yaw": -0.147,
+      "longitud_m": 1.72
+    },
+    {
+      "id": 14,
+      "clase": "fisura_transversal",
+      "x": -4.03,
+      "y": 2.15,
+      "tam_placa_m": 1.6,
+      "yaw": 0.08,
+      "longitud_m": 1.27
+    },
+    {
+      "id": 15,
+      "clase": "piel_cocodrilo",
+      "x": -1.98,
+      "y": -2.12,
+      "tam_placa_m": 1.4,
+      "yaw": 0.074,
+      "area_m2": 0.63
+    },
+    {
+      "id": 16,
+      "clase": "bache",
+      "x": 1.12,
+      "y": 2.23,
+      "tam_placa_m": 1.0,
+      "yaw": -0.07,
+      "area_m2": 0.37,
+      "diametro_m": 0.75
+    },
+    {
+      "id": 17,
+      "clase": "fisura_longitudinal",
+      "x": 4.25,
+      "y": -1.92,
+      "tam_placa_m": 2.0,
+      "yaw": 0.035,
+      "longitud_m": 1.54
+    },
+    {
+      "id": 18,
+      "clase": "fisura_transversal",
+      "x": 8.48,
+      "y": 1.47,
+      "tam_placa_m": 1.6,
+      "yaw": 0.004,
+      "longitud_m": 1.3
+    },
+    {
+      "id": 19,
+      "clase": "piel_cocodrilo",
+      "x": 11.34,
+      "y": -1.67,
+      "tam_placa_m": 1.4,
+      "yaw": 0.079,
+      "area_m2": 0.63
+    },
+    {
+      "id": 20,
+      "clase": "bache",
+      "x": 13.14,
+      "y": 1.83,
+      "tam_placa_m": 1.0,
+      "yaw": -0.032,
+      "area_m2": 0.25,
+      "diametro_m": 0.62
+    },
+    {
+      "id": 21,
+      "clase": "piel_cocodrilo",
+      "x": 17.15,
+      "y": -1.93,
+      "tam_placa_m": 1.4,
+      "yaw": -0.124,
+      "area_m2": 0.63
+    },
+    {
+      "id": 22,
+      "clase": "fisura_transversal",
+      "x": 20.81,
+      "y": 1.3,
+      "tam_placa_m": 1.6,
+      "yaw": -0.025,
+      "longitud_m": 1.39
+    },
+    {
+      "id": 23,
+      "clase": "piel_cocodrilo",
+      "x": 23.88,
+      "y": -2.19,
+      "tam_placa_m": 1.4,
+      "yaw": -0.146,
+      "area_m2": 0.63
+    },
+    {
+      "id": 24,
+      "clase": "bache",
+      "x": 26.06,
+      "y": 1.73,
+      "tam_placa_m": 1.0,
+      "yaw": 0.067,
+      "area_m2": 0.32,
+      "diametro_m": 0.71
+    },
+    {
+      "id": 25,
+      "clase": "fisura_longitudinal",
+      "x": 29.79,
+      "y": -1.16,
+      "tam_placa_m": 2.0,
+      "yaw": 0.086,
+      "longitud_m": 1.73
+    },
+    {
+      "id": 26,
+      "clase": "fisura_transversal",
+      "x": 32.69,
+      "y": 1.0,
+      "tam_placa_m": 1.6,
+      "yaw": 0.127,
+      "longitud_m": 1.21
+    },
+    {
+      "id": 27,
+      "clase": "piel_cocodrilo",
+      "x": 35.75,
+      "y": -1.57,
+      "tam_placa_m": 1.4,
+      "yaw": -0.129,
+      "area_m2": 0.63
+    },
+    {
+      "id": 28,
+      "clase": "fisura_transversal",
+      "x": 39.2,
+      "y": 1.12,
+      "tam_placa_m": 1.6,
+      "yaw": 0.144,
+      "longitud_m": 1.24
+    },
+    {
+      "id": 29,
+      "clase": "fisura_longitudinal",
+      "x": 41.97,
+      "y": -1.27,
+      "tam_placa_m": 2.0,
+      "yaw": -0.015,
+      "longitud_m": 1.59
+    },
+    {
+      "id": 30,
+      "clase": "fisura_transversal",
+      "x": 45.4,
+      "y": 1.16,
+      "tam_placa_m": 1.6,
+      "yaw": -0.002,
+      "longitud_m": 1.29
+    }
+  ]
+}

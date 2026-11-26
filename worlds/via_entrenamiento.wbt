@@ -1,0 +1,583 @@
+#VRML_SIM R2025a utf8
+# Generado por herramientas/generar_mundo.py - NO editar a mano (regenerar).
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Pavement.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Grass.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3dx.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/toyota/ToyotaPriusSimple.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/tesla/TeslaModel3Simple.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/citroen/CitroenCZeroSimple.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/traffic/protos/TrafficCone.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/Pedestrian.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/buildings/protos/SimpleBuilding.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/trees/protos/SimpleTree.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/street_furniture/protos/BusStop.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/traffic/protos/PedestrianCrossing.proto"
+
+WorldInfo {
+  info [ "Robot móvil autónomo para la inspección visual de pavimentos urbanos" "Robótica Avanzada 2026-2 - Universidad Continental" ]
+  title "Inspector de pavimentos - Avenida urbana (Huancayo)"
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation 0.1457 0.4986 -0.8545 0.6589
+  position -56.0 9 7.5
+  follow "inspector"
+  followType "Tracking Shot"
+}
+TexturedBackground { texture "noon_cloudy_countryside" }
+TexturedBackgroundLight { texture "noon_cloudy_countryside" castShadows FALSE }
+RectangleArena {
+  name "terreno"
+  floorSize 120.0 40
+  floorTileSize 4 4
+  floorAppearance Grass { }
+  wallHeight 0.001
+}
+DEF CALZADA Solid {
+  translation 0 0 0.003
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture { url [ "textures/via_tramo.jpg" ] filtering 4 }
+        roughness 0.95 metalness 0
+        textureTransform TextureTransform { scale 10.000 1 }
+      }
+      geometry Plane { size 100.00 7.0 }
+    }
+  ]
+  name "calzada"
+  locked TRUE
+}
+Solid {
+  translation 0 4.750 0.075
+  children [ Shape { appearance Pavement { type "tiles" textureTransform TextureTransform { scale 50.0 1.25 } }
+    geometry Box { size 104.00 2.5 0.15 } } ]
+  name "vereda_norte"
+  boundingObject Box { size 104.00 2.5 0.15 }
+  locked TRUE
+}
+Solid {
+  translation 0 -4.750 0.075
+  children [ Shape { appearance Pavement { type "tiles" textureTransform TextureTransform { scale 50.0 1.25 } }
+    geometry Box { size 104.00 2.5 0.15 } } ]
+  name "vereda_sur"
+  boundingObject Box { size 104.00 2.5 0.15 }
+  locked TRUE
+}
+PedestrianCrossing {
+  translation 8.0 0 0.004
+  rotation 0 0 1 1.5708
+  size 7.0 3
+  enableBoundingObject FALSE
+}
+DEF DANO_01 Pose {
+  translation -45.68 -2.09 0.0045
+  rotation 0 0 1 0.074
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_01.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 2.0 2.0 } castShadows FALSE } ]
+}
+DEF DANO_02 Pose {
+  translation -42.7 1.41 0.0045
+  rotation 0 0 1 0.099
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_02.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_03 Pose {
+  translation -38.78 -1.92 0.0045
+  rotation 0 0 1 -0.117
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_03.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_04 Pose {
+  translation -35.13 2.0 0.0045
+  rotation 0 0 1 0.051
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_04.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.0 1.0 } castShadows FALSE } ]
+}
+DEF DANO_05 Pose {
+  translation -31.94 -1.3 0.0045
+  rotation 0 0 1 -0.027
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_05.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 2.0 2.0 } castShadows FALSE } ]
+}
+DEF DANO_06 Pose {
+  translation -29.82 1.43 0.0045
+  rotation 0 0 1 0.065
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_06.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_07 Pose {
+  translation -26.86 -1.85 0.0045
+  rotation 0 0 1 -0.122
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_07.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_08 Pose {
+  translation -22.65 1.0 0.0045
+  rotation 0 0 1 0.01
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_08.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.0 1.0 } castShadows FALSE } ]
+}
+DEF DANO_09 Pose {
+  translation -19.64 -1.39 0.0045
+  rotation 0 0 1 -0.078
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_09.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 2.0 2.0 } castShadows FALSE } ]
+}
+DEF DANO_10 Pose {
+  translation -16.56 2.25 0.0045
+  rotation 0 0 1 0.134
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_10.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_11 Pose {
+  translation -14.38 -1.31 0.0045
+  rotation 0 0 1 0.027
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_11.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_12 Pose {
+  translation -10.97 1.21 0.0045
+  rotation 0 0 1 0.116
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_12.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.0 1.0 } castShadows FALSE } ]
+}
+DEF DANO_13 Pose {
+  translation -7.07 -1.0 0.0045
+  rotation 0 0 1 -0.147
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_13.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 2.0 2.0 } castShadows FALSE } ]
+}
+DEF DANO_14 Pose {
+  translation -4.03 2.15 0.0045
+  rotation 0 0 1 0.08
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_14.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_15 Pose {
+  translation -1.98 -2.12 0.0045
+  rotation 0 0 1 0.074
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_15.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_16 Pose {
+  translation 1.12 2.23 0.0045
+  rotation 0 0 1 -0.07
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_16.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.0 1.0 } castShadows FALSE } ]
+}
+DEF DANO_17 Pose {
+  translation 4.25 -1.92 0.0045
+  rotation 0 0 1 0.035
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_17.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 2.0 2.0 } castShadows FALSE } ]
+}
+DEF DANO_18 Pose {
+  translation 8.48 1.47 0.0045
+  rotation 0 0 1 0.004
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_18.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_19 Pose {
+  translation 11.34 -1.67 0.0045
+  rotation 0 0 1 0.079
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_19.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_20 Pose {
+  translation 13.14 1.83 0.0045
+  rotation 0 0 1 -0.032
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_20.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.0 1.0 } castShadows FALSE } ]
+}
+DEF DANO_21 Pose {
+  translation 17.15 -1.93 0.0045
+  rotation 0 0 1 -0.124
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_21.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_22 Pose {
+  translation 20.81 1.3 0.0045
+  rotation 0 0 1 -0.025
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_22.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_23 Pose {
+  translation 23.88 -2.19 0.0045
+  rotation 0 0 1 -0.146
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_23.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_24 Pose {
+  translation 26.06 1.73 0.0045
+  rotation 0 0 1 0.067
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_24.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.0 1.0 } castShadows FALSE } ]
+}
+DEF DANO_25 Pose {
+  translation 29.79 -1.16 0.0045
+  rotation 0 0 1 0.086
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_25.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 2.0 2.0 } castShadows FALSE } ]
+}
+DEF DANO_26 Pose {
+  translation 32.69 1.0 0.0045
+  rotation 0 0 1 0.127
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_26.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_27 Pose {
+  translation 35.75 -1.57 0.0045
+  rotation 0 0 1 -0.129
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_27.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.4 1.4 } castShadows FALSE } ]
+}
+DEF DANO_28 Pose {
+  translation 39.2 1.12 0.0045
+  rotation 0 0 1 0.144
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_28.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+DEF DANO_29 Pose {
+  translation 41.97 -1.27 0.0045
+  rotation 0 0 1 -0.015
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_29.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 2.0 2.0 } castShadows FALSE } ]
+}
+DEF DANO_30 Pose {
+  translation 45.4 1.16 0.0045
+  rotation 0 0 1 -0.002
+  children [ Shape { appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/danos_entrenamiento/dano_30.png" ] filtering 4 } roughness 1 metalness 0 }
+    geometry Plane { size 1.6 1.6 } castShadows FALSE } ]
+}
+Solid {
+  translation -46.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_1"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation -40.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_2"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation -34.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_3"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation -28.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_4"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation -22.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_5"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation -16.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_6"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation -10.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_7"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation -4.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_8"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 2.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_9"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 8.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_10"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 14.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_11"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 20.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_12"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 26.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_13"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 32.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_14"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 38.0 3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 -0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 -0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_15"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+Solid {
+  translation 44.0 -3.95 0
+  children [
+    Pose { translation 0 0 2.0 children [ Shape { appearance DEF METAL PBRAppearance { baseColor 0.42 0.45 0.48 roughness 0.35 metalness 0.7 } geometry Cylinder { height 4 radius 0.1 } } ] }
+    Pose { translation 0 0.45 3.95 rotation 1 0 0 1.5708 children [ Shape { appearance USE METAL geometry Cylinder { height 0.90 radius 0.04 } } ] }
+    Pose { translation 0 0.90 3.9 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.95 0.85 emissiveColor 0.4 0.4 0.3 } geometry Box { size 0.25 0.5 0.1 } } ] }
+  ]
+  name "poste_16"
+  boundingObject Pose { translation 0 0 2.0 children [ Cylinder { height 4 radius 0.1 } ] }
+  locked TRUE
+}
+ToyotaPriusSimple {
+  translation -25.0 2.45 0.4
+  rotation 0 0 1 0.00000
+  name "auto_1"
+  color 0.55 0.07 0.07
+}
+TeslaModel3Simple {
+  translation -5.0 -2.45 0.4
+  rotation 0 0 1 3.14159
+  name "auto_2"
+  color 0.1 0.25 0.55
+}
+CitroenCZeroSimple {
+  translation 30.0 2.55 0.4
+  rotation 0 0 1 0.00000
+  name "auto_3"
+}
+TrafficCone { translation 15.8 -2.9 0.003 name "cono_1" }
+TrafficCone { translation 16.4 -2.3 0.003 name "cono_2" }
+TrafficCone { translation 17.0 -1.7 0.003 name "cono_3" }
+TrafficCone { translation 17.6 -1.7 0.003 name "cono_4" }
+TrafficCone { translation 18.2 -1.7 0.003 name "cono_5" }
+TrafficCone { translation 18.8 -2.3 0.003 name "cono_6" }
+TrafficCone { translation 19.4 -2.9 0.003 name "cono_7" }
+Pedestrian {
+  translation 8.0 -5.2 1.27
+  name "peaton_cebra"
+  controllerArgs [ "--trajectory=8.0 -5.2, 8.0 5.2" "--speed=0.7" ]
+  shirtColor 0.95 0.45 0.05
+}
+Pedestrian {
+  translation -32.0 5.0 1.27
+  name "peaton_cruza"
+  controllerArgs [ "--trajectory=-32.0 5.0, -30.0 -5.0" "--speed=0.5" ]
+  shirtColor 0.2 0.3 0.8
+}
+Pedestrian {
+  translation -44.0 -5.3 1.27
+  name "peaton_vereda"
+  controllerArgs [ "--trajectory=-44.0 -5.3, 44.0 -5.3" "--speed=0.9" ]
+  shirtColor 0.6 0.1 0.5
+}
+SimpleBuilding {
+  translation -47.15 -10.72 0
+  name "edificio_1"
+  floorHeight 3
+  floorNumber 2
+  corners [ 4.85 4.32, 4.85 -4.32, -4.85 -4.32, -4.85 4.32 ]
+  wallType "windowed building"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation -36.35 -12.33 0
+  name "edificio_2"
+  floorHeight 3
+  floorNumber 4
+  corners [ 5.66 5.93, 5.66 -5.93, -5.66 -5.93, -5.66 5.93 ]
+  wallType "classic building"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation -23.77 -11.54 0
+  name "edificio_3"
+  floorHeight 3
+  floorNumber 3
+  corners [ 6.62 5.14, 6.62 -5.14, -6.62 -5.14, -6.62 5.14 ]
+  wallType "old building"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation -10.4 -10.89 0
+  name "edificio_4"
+  floorHeight 3
+  floorNumber 5
+  corners [ 6.44 4.49, 6.44 -4.49, -6.44 -4.49, -6.44 4.49 ]
+  wallType "residential building"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation 0.94 -11.45 0
+  name "edificio_5"
+  floorHeight 3
+  floorNumber 4
+  corners [ 4.61 5.04, 4.61 -5.04, -4.61 -5.04, -4.61 5.04 ]
+  wallType "brick building"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation 17.56 -11.82 0
+  name "edificio_6"
+  floorHeight 3
+  floorNumber 3
+  corners [ 7.71 5.42, 7.71 -5.42, -7.71 -5.42, -7.71 5.42 ]
+  wallType "office building"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation 30.81 -12.39 0
+  name "edificio_7"
+  floorHeight 3
+  floorNumber 5
+  corners [ 5.24 5.99, 5.24 -5.99, -5.24 -5.99, -5.24 5.99 ]
+  wallType "old house"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation 43.95 -11.44 0
+  name "edificio_8"
+  floorHeight 3
+  floorNumber 2
+  corners [ 7.60 5.04, 7.60 -5.04, -7.60 -5.04, -7.60 5.04 ]
+  wallType "tall house"
+  roofShape "flat roof"
+}
+SimpleBuilding {
+  translation 59.41 -12.14 0
+  name "edificio_9"
+  floorHeight 3
+  floorNumber 4
+  corners [ 7.55 5.75, 7.55 -5.75, -7.55 -5.75, -7.55 5.75 ]
+  wallType "concrete building"
+  roofShape "flat roof"
+}
+SimpleTree { translation -43.0 5.4 0.15 name "arbol_1" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation -25.0 5.4 0.15 name "arbol_2" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation -7.0 5.4 0.15 name "arbol_3" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation 11.0 5.4 0.15 name "arbol_4" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation 29.0 5.4 0.15 name "arbol_5" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation -43.0 -5.4 0.15 name "arbol_6" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation -25.0 -5.4 0.15 name "arbol_7" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation -7.0 -5.4 0.15 name "arbol_8" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation 11.0 -5.4 0.15 name "arbol_9" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+SimpleTree { translation 29.0 -5.4 0.15 name "arbol_10" type "hackberry tree" height 4.5 radius 1.6 enableBoundingObject FALSE }
+BusStop { translation -12.0 6.1 0.15 rotation 0 0 1 1.5708 scale 0.8 name "paradero" }
+DEF INSPECTOR Pioneer3dx {
+  translation -47.5 -1.75 0.0975
+  rotation 0 0 1 0.0
+  name "inspector"
+  controller "inspector"
+  controllerArgs [ "--mundo=via_entrenamiento" ]
+  extensionSlot [
+    Pose { translation -0.05 0 0.48 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.15 0.15 metalness 0.5 } geometry Cylinder { height 0.8 radius 0.015 } } ] }
+    Pose { translation 0.035 0 0.87 rotation 0 1 0 1.5708 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.15 0.15 metalness 0.5 } geometry Cylinder { height 0.17 radius 0.012 } } ] }
+    Camera { translation 0.12 0 0.85 rotation 0 1 0 0.9 name "camara_piso" fieldOfView 1.3 width 640 height 480 }
+    Camera { translation 0.2 0 0.45 rotation 0 1 0 0.12 name "camara_frontal" fieldOfView 1.1 width 640 height 480 }
+    Lidar { translation 0.12 0 0.2 name "lidar" horizontalResolution 720 fieldOfView 6.2832 numberOfLayers 1 near 0.05 minRange 0.3 maxRange 12 noise 0.003 }
+    InertialUnit { name "imu" noise 0.002 }
+    Gyro { name "giroscopio" }
+    GPS { name "gps" }
+  ]
+}

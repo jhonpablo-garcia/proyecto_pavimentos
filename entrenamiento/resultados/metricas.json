@@ -1,0 +1,47 @@
+{
+  "exactitud_val": 0.9957,
+  "f1_macro_val": 0.9972,
+  "f1_por_clase": {
+    "sano": 0.9935,
+    "fisura": 0.9953,
+    "piel_cocodrilo": 1.0,
+    "bache": 1.0
+  },
+  "matriz_confusion": [
+    [
+      229,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      318,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      58,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      96
+    ]
+  ],
+  "parametros": 294516,
+  "epocas": 25,
+  "n_entrenamiento": 3715,
+  "n_validacion": 704,
+  "clases": [
+    "sano",
+    "fisura",
+    "piel_cocodrilo",
+    "bache"
+  ],
+  "entrada_px": 96
+}

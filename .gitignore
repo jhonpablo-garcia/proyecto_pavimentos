@@ -1,0 +1,11 @@
+# Archivos generados al ejecutar (no se suben al repositorio)
+controllers/inspector/salidas/
+__pycache__/
+*.pyc
+# El dataset se distribuye comprimido en entrenamiento/dataset.zip
+dataset/
+entrenamiento/resultados/*.pt
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
