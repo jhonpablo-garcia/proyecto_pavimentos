@@ -123,7 +123,9 @@ class DetectorDanos:
             return {}
         r = PO.procesar(rec, val, MOSAICO_PXM)
         if d["clase"] == "fisura":
-            return {"longitud_m": round(cv2.countNonZero(PO.esqueleto(r["fisuras"])) / MOSAICO_PXM, 2)}
+            largo_px = max(1, cv2.countNonZero(PO.esqueleto(r["fisuras"])))
+            ancho_mm = cv2.countNonZero(r["fisuras"]) / largo_px * 1000 / MOSAICO_PXM   # área / longitud
+            return {"longitud_m": round(largo_px / MOSAICO_PXM, 2), "ancho_mm": round(ancho_mm, 1)}
         if d["clase"] == "bache":
             return {"area_m2": round(cv2.countNonZero(r["baches"]) / MOSAICO_PXM ** 2, 3)}
         m = cv2.morphologyEx(r["fisuras"], cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))

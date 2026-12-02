@@ -14,7 +14,7 @@ MODO (se elige en config.py; la variable de entorno INSPECTOR_MODO tiene priorid
     "navegacion"      -> Etapa 2: misión completa de navegación (EKF + A* + evasión), sin visión
     "captura_dataset" -> Etapa 3: misión en el mundo de entrenamiento + captura de parches etiquetados
     "mision"          -> Etapa 5: MISIÓN COMPLETA = navegación + detección de daños (CNN) + seguridad (YOLO)
-                         + reporte final (mapa de daños, métricas, índice de condición)
+                         + reporte final (mapa de daños, métricas, PCI según ASTM D6433 y recomendación de intervención)
 """
 import math, os, sys, time
 import numpy as np
@@ -176,6 +176,10 @@ while robot.step(dt_ms) != -1:
                   f"precisión={met['precision']:.2f} recall={met['recall']:.2f} (observables {met['recall_observables']:.2f}) "
                   f"F1={met['f1']:.2f} | clase correcta={met['exactitud_clase']:.2f} | error ubicación={met['error_ubicacion_medio_m']:.2f} m")
             print(f"[inspeccion] visión {np.mean(detector.ms):.1f} ms/imagen | YOLO {np.mean(yolo.ms):.1f} ms/imagen | altos por persona: {n_altos}")
+            # ---------- evaluación PCI (ASTM D6433) con los daños detectados
+            from pci import calculo_pci
+            res_pci = calculo_pci.generar(det, C.MUNDO, os.path.join(SALIDAS, "pci"))
+            calculo_pci.imprimir(res_pci)
         reg.cerrar({"tiempo_s": round(t, 1), "distancia_m": round(mision.distancia, 1),
                     "replanificaciones": mision.replanificaciones, "esperas": mision.esperas,
                     "descubierto": np.argwhere(mapa.descubierto > 0).tolist()})
