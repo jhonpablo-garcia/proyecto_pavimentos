@@ -63,3 +63,7 @@ herramientas/graficar_navegacion.py     gráficas y métricas de la navegación
 ## Nota sobre el GPS
 El GPS se usa **solo** como verdad de terreno para medir el error de localización.
 El robot navega exclusivamente con su estimación del EKF.
+
+## Informe y video
+- Informe técnico (IEEE): informe/Informe_Final_Robot_Inspector_PCI.pdf
+- Video demostrativo: informe/ROB_AV_PCI.mp4
